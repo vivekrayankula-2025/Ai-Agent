@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Mock Test</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background: #f4f6f9;
+
+            margin: 0;
+
+            padding: 0;
+        }
+
+
+        /* HEADER */
+
+        .header {
+
+            background: #4f46e5;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 30px 20px;
+        }
+
+
+        .header h1 {
+
+            margin: 0 0 10px;
+
+            font-size: 32px;
+        }
+
+
+        .header p {
+
+            margin: 0;
+
+            font-size: 17px;
+        }
+
+
+        /* MAIN CONTAINER */
+
+        .container {
+
+            max-width: 900px;
+
+            margin: 30px auto;
+
+            padding: 20px;
+        }
+
+
+        /* CARD */
+
+        .card {
+
+            background: white;
+
+            padding: 25px;
+
+            margin-bottom: 20px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 3px 10px rgba(0,0,0,0.1);
+        }
+
+
+        /* INPUT */
+
+        input[type="text"] {
+
+            width: 100%;
+
+            padding: 14px;
+
+            font-size: 16px;
+
+            margin: 10px 0 20px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 8px;
+        }
+
+
+        /* BUTTON */
+
+        button {
+
+            background: #4f46e5;
+
+            color: white;
+
+            border: none;
+
+            padding: 14px 25px;
+
+            border-radius: 8px;
+
+            font-size: 16px;
+
+            cursor: pointer;
+        }
+
+
+        button:hover {
+
+            background: #3730a3;
+        }
+
+
+        /* QUESTION */
+
+        .question {
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* OPTIONS */
+
+        .option {
+
+            display: block;
+
+            padding: 14px;
+
+            margin: 10px 0;
+
+            border: 1px solid #ddd;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+
+        .option:hover {
+
+            background: #f0f0ff;
+
+            border-color: #4f46e5;
+        }
+
+
+        .option input {
+
+            margin-right: 10px;
+        }
+
+
+        /* SCORE */
+
+        .score {
+
+            text-align: center;
+
+            background: #eef2ff;
+
+            padding: 35px;
+
+            border-radius: 12px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .score-number {
+
+            font-size: 55px;
+
+            font-weight: bold;
+
+            color: #4f46e5;
+
+            margin: 15px 0;
+        }
+
+
+        /* CORRECT */
+
+        .correct {
+
+            background: #dcfce7;
+
+            border-left: 5px solid #16a34a;
+
+            padding: 18px;
+
+            margin: 12px 0;
+
+            border-radius: 8px;
+        }
+
+
+        /* WRONG */
+
+        .wrong {
+
+            background: #fee2e2;
+
+            border-left: 5px solid #dc2626;
+
+            padding: 18px;
+
+            margin: 12px 0;
+
+            border-radius: 8px;
+        }
+
+
+        /* ERROR */
+
+        .error {
+
+            background: #fee2e2;
+
+            color: #991b1b;
+
+            padding: 15px;
+
+            border-radius: 8px;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* HOME BUTTON */
+
+        .secondary-button {
+
+            background: #6b7280;
+
+            text-decoration: none;
+
+            display: inline-block;
+
+            color: white;
+
+            padding: 14px 25px;
+
+            border-radius: 8px;
+
+            margin-left: 10px;
+        }
+
+
+        .secondary-button:hover {
+
+            background: #4b5563;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .container {
+
+                padding: 10px;
+            }
+
+
+            .card {
+
+                padding: 18px;
+            }
+
+
+            .header h1 {
+
+                font-size: 25px;
+            }
+
+
+            .question {
+
+                font-size: 18px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<div class="header">
+
+    <h1>🤖 AI Mock Test</h1>
+
+    <p>
+        Test your knowledge and get your score instantly
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+<!-- =====================================================
+     ERROR
+===================================================== -->
+
+{% if error %}
+
+    <div class="error">
+
+        ❌ {{ error }}
+
+    </div>
+
+{% endif %}
+
+
+<!-- =====================================================
+     GENERATE TEST
+===================================================== -->
+
+{% if test is none and score is none %}
+
+    <div class="card">
+
+        <h2>📝 Generate Mock Test</h2>
+
+        <p>
+            Enter a topic and AI will create 10 questions.
+        </p>
+
+
+        <form
+            method="POST"
+            action="/mock-test"
+        >
+
+            <label>
+                <strong>Enter your topic:</strong>
+            </label>
+
+
+            <input
+                type="text"
+                name="topic"
+                placeholder="Example: Python, Biology, Mathematics"
+                required
+            >
+
+
+            <input
+                type="hidden"
+                name="action"
+                value="generate"
+            >
+
+
+            <button type="submit">
+
+                🚀 Generate Test
+
+            </button>
+
+        </form>
+
+    </div>
+
+{% endif %}
+
+
+<!-- =====================================================
+     SHOW QUESTIONS
+===================================================== -->
+
+{% if test is not none and score is none %}
+
+
+    <div class="card">
+
+        <h2>
+            📚 Topic: {{ topic }}
+        </h2>
+
+        <p>
+            Answer all {{ test["mcqs"]|length }} questions.
+        </p>
+
+        <p>
+            When finished, click
+            <strong>Submit Test</strong>.
+        </p>
+
+    </div>
+
+
+    <form
+        method="POST"
+        action="/mock-test"
+    >
+
+
+        {% for question in test["mcqs"] %}
+
+            {% set question_number = loop.index0 %}
+
+
+            <div class="card">
+
+
+                <div class="question">
+
+                    {{ loop.index }}.
+                    {{ question["question"] }}
+
+                </div>
+
+
+                {% for option in question["options"] %}
+
+                    <label class="option">
+
+                        <input
+                            type="radio"
+                            name="question_{{ question_number }}"
+                            value="{{ option }}"
+                            required
+                        >
+
+                        {{ option }}
+
+                    </label>
+
+                {% endfor %}
+
+
+            </div>
+
+
+        {% endfor %}
+
+
+        <input
+            type="hidden"
+            name="action"
+            value="submit"
+        >
+
+
+        <button type="submit">
+
+            ✅ Submit Test
+
+        </button>
+
+
+    </form>
+
+
+{% endif %}
+
+
+<!-- =====================================================
+     SCORE
+===================================================== -->
+
+{% if score is not none %}
+
+
+    <div class="score">
+
+        <h2>
+            🎉 Test Completed!
+        </h2>
+
+
+        <div class="score-number">
+
+            {{ score }}
+            /
+            {{ test["mcqs"]|length }}
+
+        </div>
+
+
+        <p>
+
+            You answered
+            <strong>
+                {{ score }}
+            </strong>
+            questions correctly.
+
+        </p>
+
+
+        {% if score == test["mcqs"]|length %}
+
+            <h3>
+                🏆 Perfect Score!
+            </h3>
+
+        {% elif score >= test["mcqs"]|length * 0.7 %}
+
+            <h3>
+                🌟 Great job!
+            </h3>
+
+        {% elif score >= test["mcqs"]|length * 0.5 %}
+
+            <h3>
+                👍 Good effort!
+            </h3>
+
+        {% else %}
+
+            <h3>
+                📖 Keep studying and try again!
+            </h3>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- =================================================
+         ANSWER REVIEW
+    ================================================= -->
+
+    <div class="card">
+
+        <h2>
+            📋 Answer Review
+        </h2>
+
+
+        {% for result in results %}
+
+
+            {% if result["is_correct"] %}
+
+
+                <!-- CORRECT -->
+
+                <div class="correct">
+
+                    <p>
+
+                        <strong>
+                            {{ loop.index }}.
+                            {{ result["question"] }}
+                        </strong>
+
+                    </p>
+
+
+                    <p>
+
+                        ✅
+                        <strong>Correct!</strong>
+
+                    </p>
+
+
+                    <p>
+
+                        Your answer:
+
+                        <strong>
+                            {{ result["user_answer"] }}
+                        </strong>
+
+                    </p>
+
+                </div>
+
+
+            {% else %}
+
+
+                <!-- WRONG -->
+
+                <div class="wrong">
+
+                    <p>
+
+                        <strong>
+                            {{ loop.index }}.
+                            {{ result["question"] }}
+                        </strong>
+
+                    </p>
+
+
+                    <p>
+
+                        ❌
+                        <strong>Wrong</strong>
+
+                    </p>
+
+
+                    <p>
+
+                        Your answer:
+
+                        <strong>
+
+                            {{ result["user_answer"] or "Not answered" }}
+
+                        </strong>
+
+                    </p>
+
+
+                    <p>
+
+                        Correct answer:
+
+                        <strong>
+
+                            {{ result["correct_answer"] }}
+
+                        </strong>
+
+                    </p>
+
+                </div>
+
+
+            {% endif %}
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+    <!-- =================================================
+         BUTTONS
+    ================================================= -->
+
+    <div class="card">
+
+        <!-- THIS IS THE IMPORTANT FIX -->
+
+        <a
+            href="/mock-test"
+            style="text-decoration: none;"
+        >
+
+            <button type="button">
+
+                🔄 Take Another Test
+
+            </button>
+
+        </a>
+
+
+        <a
+            href="/"
+            class="secondary-button"
+        >
+
+            🏠 Home
+
+        </a>
+
+    </div>
+
+
+{% endif %}
+
+
+</div>
+
+
+</body>
+
+</html>
